@@ -17,8 +17,8 @@ export default defineConfig({
     },
   },
   server: {
-    // Docker コンテナ内でのホットリロード対応
-    host: '0.0.0.0',
+    // Docker コンテナ内でのホットリロード対応（ホストへの公開は compose で 127.0.0.1 に限定）
+    host: 'localhost', // Docker では compose の command で --host 0.0.0.0 を指定
     port: 5173,
     watch: {
       // Docker のボリュームマウントでファイル変更を検知するために polling を使用
